@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:padding="20dp">
+
+<TextView
+    android:id="@+id/tv_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="30sp"
+    android:gravity="center" />
+
+<EditText
+    android:id="@+id/et_rmb"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Input RMB"/>
+
+<Button
+    android:id="@+id/btn_calc"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="计算"/>
+
+<TextView
+    android:id="@+id/tv_result"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="20sp"/>
+
+</LinearLayout>
