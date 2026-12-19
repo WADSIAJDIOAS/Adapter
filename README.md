@@ -47,6 +47,8 @@ HealthMate/
 └── README.md / OPEN_SOURCE.md / COMMIT_LOG.md
 ```
 
+> 说明：本仓库原本存在一个与本项目无关的旧项目（Adapter 网络数据示例），已完整保留在 `legacy-Adapter/` 目录，不参与本应用的构建。本次提交的独立应用位于仓库根目录。
+
 ## 构建与安装
 
 1. 使用 Android Studio 打开项目根目录（首次打开会自动下载 Gradle 9.6.0）。
