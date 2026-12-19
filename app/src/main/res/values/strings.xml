@@ -1,1 +1,106 @@
-<resources><string name="app_name">HealthMate</string></resources>
+<resources>
+    <string name="app_name">健康伙伴</string>
+
+    <string name="nav_home">首页</string>
+    <string name="nav_record">记录</string>
+    <string name="nav_stats">统计</string>
+    <string name="nav_profile">我的</string>
+
+    <string name="hello_dashboard">你好，%1$s</string>
+    <string name="today_date">今天是 %1$s</string>
+    <string name="keep_going">保持好习惯，健康每一天</string>
+
+    <string name="steps">步数</string>
+    <string name="water">饮水</string>
+    <string name="sleep">睡眠</string>
+    <string name="calorie">消耗</string>
+    <string name="bmi">BMI</string>
+
+    <string name="goal_steps">步数目标</string>
+    <string name="goal_water">饮水目标</string>
+    <string name="goal_sleep">睡眠目标</string>
+
+    <string name="quick_add">快速记录</string>
+    <string name="add_steps">记录步数</string>
+    <string name="add_water">喝了一杯水</string>
+    <string name="add_sleep">记录睡眠</string>
+    <string name="add_weight">记录体重</string>
+
+    <string name="record_title">健康记录</string>
+    <string name="record_empty">还没有记录，点击右下角开始记录吧</string>
+    <string name="record_add">新增记录</string>
+    <string name="record_type">类型</string>
+    <string name="record_value">数值</string>
+    <string name="record_note">备注</string>
+    <string name="record_save">保存</string>
+    <string name="record_cancel">取消</string>
+    <string name="record_delete">删除</string>
+    <string name="record_deleted">记录已删除</string>
+    <string name="record_saved">记录已保存</string>
+    <string name="record_invalid">请输入有效数值</string>
+
+    <string name="stats_title">健康统计</string>
+    <string name="stats_7days">近 7 天趋势</string>
+    <string name="stats_total">累计</string>
+    <string name="stats_avg">日均</string>
+    <string name="stats_days">记录天数</string>
+    <string name="stats_no_data">暂无数据</string>
+
+    <string name="profile_title">个人中心</string>
+    <string name="profile_info">基本信息</string>
+    <string name="profile_name">昵称</string>
+    <string name="profile_height">身高 (cm)</string>
+    <string name="profile_weight">体重 (kg)</string>
+    <string name="profile_age">年龄</string>
+    <string name="profile_gender">性别</string>
+    <string name="profile_save">保存资料</string>
+    <string name="profile_saved">资料已保存</string>
+    <string name="profile_goals">每日目标</string>
+    <string name="profile_goal_saved">目标已更新</string>
+    <string name="profile_about">关于健康伙伴</string>
+    <string name="profile_about_text">版本 1.0.0\n健康伙伴是一款用于记录与追踪日常健康数据的生活类应用，所有数据仅保存在本机。\n\n开源组件说明见项目 README.md 与 OPEN_SOURCE.md。</string>
+
+    <string name="reminder_title">喝水提醒</string>
+    <string name="reminder_enable">已开启</string>
+    <string name="reminder_disable">已关闭</string>
+    <string name="reminder_interval">提醒间隔 (分钟)</string>
+    <string name="reminder_channel">喝水提醒</string>
+    <string name="reminder_notification_title">该喝水啦！</string>
+    <string name="reminder_notification_text">补充水分，保持健康</string>
+
+    <string name="tip_title">今日健康小贴士</string>
+    <string name="tip_1">每天饮用足量水，帮助身体维持正常代谢。</string>
+    <string name="tip_2">每天步行 8000 步以上，有助于心肺健康。</string>
+    <string name="tip_3">成人每天建议睡眠 7–9 小时。</string>
+    <string name="tip_4">久坐每小时起身活动 3–5 分钟。</string>
+    <string name="tip_5">均衡饮食，多吃蔬菜水果，少油少盐。</string>
+    <string name="tip_6">记录体重变化，比单看数字更有意义。</string>
+
+    <string name="bmi_under">偏瘦</string>
+    <string name="bmi_normal">正常</string>
+    <string name="bmi_over">超重</string>
+    <string name="bmi_obese">肥胖</string>
+    <string name="bmi_unknown">请先设置身高体重</string>
+
+    <string-array name="health_tips">
+        <item>每天饮用足量水，帮助身体维持正常代谢。</item>
+        <item>每天步行 8000 步以上，有助于心肺健康。</item>
+        <item>成人每天建议睡眠 7–9 小时。</item>
+        <item>久坐每小时起身活动 3–5 分钟。</item>
+        <item>均衡饮食，多吃蔬菜水果，少油少盐。</item>
+        <item>记录体重变化，比单看数字更有意义。</item>
+        <item>早餐吃好、午餐吃饱、晚餐吃少。</item>
+    </string-array>
+
+    <string-array name="record_types">
+        <item>步数</item>
+        <item>饮水 (ml)</item>
+        <item>睡眠 (小时)</item>
+        <item>体重 (kg)</item>
+    </string-array>
+
+    <string-array name="gender_options">
+        <item>女</item>
+        <item>男</item>
+    </string-array>
+</resources>
