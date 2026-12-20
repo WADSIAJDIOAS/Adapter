@@ -29,11 +29,11 @@
             android:label="健康知识问答" />
 
         <receiver
-            android:name=".WaterReminderReceiver"
+            android:name=".receiver.WaterReminderReceiver"
             android:exported="false" />
 
         <receiver
-            android:name=".BootReceiver"
+            android:name=".receiver.BootReceiver"
             android:enabled="true"
             android:exported="false">
             <intent-filter>
