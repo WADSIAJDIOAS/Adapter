@@ -62,6 +62,13 @@ HealthMate/
 
 本项目 `compileSdk 37` / `minSdk 24` / `targetSdk 37`。已在 Pixel 7 Pro 模拟器（Android 17 / API 37）完成安装与启动验证。
 
+## 应用图标与界面截图
+
+- 应用图标：`assets/app-icon.png`（512×512，由 `ic_launcher_background.xml` 与 `ic_launcher_foreground.xml` 自适应矢量图标渲染生成）
+- 界面截图合集：`assets/screenshots/overview.png`
+- 单张截图：`assets/screenshots/01_home.png`（首页概览）、`02_records.png`（健康记录）、`03_stats.png`（健康统计）、`04_profile.png`（个人中心）、`05_quiz.png`（健康知识问答）
+- 截图均取自 Pixel 7 Pro 模拟器上的实际运行结果。
+
 ## 原创性与开源声明
 
 应用全部业务代码、布局、图标矢量路径均为本项目独立编写，未复制任何他人项目代码。使用的开源组件（AndroidX / Material / Gradle 插件等）的完整说明见 [OPEN_SOURCE.md](OPEN_SOURCE.md)。提交记录与项目创建时间见 [COMMIT_LOG.md](COMMIT_LOG.md)。
