@@ -152,9 +152,9 @@ public class HomeFragment extends Fragment {
                 tvWeatherMeta.setText("");
                 return;
             }
-            tvWeather.setText(String.format(Locale.getDefault(), "%s · %.1f℃ %s",
-                    info.city, info.temp, WeatherRepository.weatherText(info.code)));
-            tvWeatherAdvice.setText(WeatherRepository.healthAdvice(info.temp, info.code));
+            tvWeather.setText(String.format(Locale.getDefault(), "%s · %.0f℃ %s",
+                    info.city, info.temp, info.condition));
+            tvWeatherAdvice.setText(WeatherRepository.healthAdvice(info.temp, info.condition));
             boolean isToday = WeatherRepository.hasTodayData(requireContext());
             if (!isToday) {
                 tvWeatherMeta.setText(getString(R.string.weather_offline)

@@ -11,7 +11,7 @@
 | 模块 | 说明 |
 | --- | --- |
 | 首页概览 | 今日步数 / 饮水 / 睡眠 / BMI 卡片，进度条，每日健康小贴士 |
-| 天气与健康建议 | 从公开天气接口获取所选城市实时气温与天气，生成个性化健康建议；内置 10 个可选城市，按「城市 + 当天日期」缓存，每天仅联网更新一次，离线自动回退缓存 |
+| 天气与健康建议 | 从 MSN 中国天气网页获取所选城市实时气温与天气描述，生成个性化健康建议；内置 10 个可选城市，按「城市 + 当天日期」缓存，每天仅联网更新一次，离线自动回退缓存 |
 | 快速记录 | 一键记录步数、一杯水（200ml）、睡眠时长、体重 |
 | 健康记录 | 新增、查看、删除记录，使用 SQLite 本地持久化 |
 | 健康统计 | 近 7 天步数 / 饮水 / 睡眠 / 体重柱状图，自绘 View，含累计、日均、记录天数 |
@@ -30,7 +30,7 @@
 - `AlarmManager`、`BroadcastReceiver`、`NotificationChannel`（含 Android 13 通知权限申请）
 - 自定义 `View` + `Canvas` 绘制柱状图
 - `AlertDialog` / `MaterialAlertDialogBuilder` 交互
-- 原生 `HttpURLConnection` + `org.json` 访问 HTTPS 天气接口，`ExecutorService` 子线程请求、`Handler` 回主线程更新 UI
+- 原生 `HttpURLConnection` + `org.json` 以 HTTPS 访问 MSN 天气网页并解析内嵌 `currentCondition` JSON，`ExecutorService` 子线程请求、`Handler` 回主线程更新 UI
 - 「城市 + 自然日」本地缓存策略：`SharedPreferences` 保存上次成功数据与日期，当天不再重复联网
 
 ## 目录结构
@@ -67,8 +67,8 @@ HealthMate/
 
 ## 天气数据来源与更新策略
 
-- 数据来自公开免费天气接口 [Open-Meteo](https://open-meteo.com/)（HTTPS，无需 API Key），默认城市上海，可在首页卡片点「切换城市」选择北京、上海、广州、深圳、杭州、成都、武汉、西安、南京、重庆共 10 个城市。
-- **每天只更新一次**：成功获取后把气温、天气码、更新时间、城市与当天日期写入应用私有 `SharedPreferences`（`healthmate_weather.xml`）。当天再次打开应用（或切回已更新的同一城市）直接读缓存，不再发起网络请求；仅当用户主动切换到尚未更新的城市，或跨到新的一天时才重新联网。
+- 数据来自 [MSN 中国天气网页](https://www.msn.cn/zh-cn/weather/forecast/in-%E5%8C%97%E4%BA%AC%E5%B8%82?weadegreetype=C)，通过 HTTPS 请求带城市经纬度的页面地址，解析网页内嵌的 `currentCondition` JSON 获取实时气温与天气描述；默认城市上海，可在首页卡片点「切换城市」选择北京、上海、广州、深圳、杭州、成都、武汉、西安、南京、重庆共 10 个城市。
+- **每天只更新一次**：成功获取后把气温、天气描述、更新时间、城市与当天日期写入应用私有 `SharedPreferences`（`healthmate_weather.xml`）。当天再次打开应用（或切回已更新的同一城市）直接读缓存，不再发起网络请求；仅当用户主动切换到尚未更新的城市，或跨到新的一天时才重新联网。
 - 网络不可用时自动回退到上次缓存并显示离线提示，不影响其他功能；用户健康记录始终仅存本机，不上传服务器。
 
 ## 应用图标与界面截图

@@ -17,9 +17,9 @@
 
 ## 外部数据与网络说明
 
-- 天气卡片的数据来自公开免费气象服务 **Open-Meteo**（https://open-meteo.com/，数据许可 CC-BY 4.0），通过 HTTPS GET 请求 `https://api.open-meteo.com/v1/forecast` 获取当前气温与 WMO 天气代码，无需 API Key，未上传任何用户数据。
-- 网络请求使用 Android/JDK 原生 `java.net.HttpURLConnection` 与 `org.json`，**未引入 OkHttp、Retrofit、Gson 等第三方网络或解析库**。
-- 上述接口仅用于获取公开的天气信息，不属于复制第三方源码。
+- 天气卡片的数据来自公开网页 **MSN 中国天气**（https://www.msn.cn/zh-cn/weather/forecast），通过 HTTPS GET 请求带城市经纬度 `loc` 参数的页面地址，从网页内嵌的 `currentCondition` JSON 中读取 `currentTemperature`（实时气温）与 `shortCap`（天气描述），无需 API Key，未上传任何用户数据。
+- 网络请求与解析使用 Android/JDK 原生 `java.net.HttpURLConnection`、`org.json` 及标准字符串处理，**未引入 OkHttp、Retrofit、Jsoup、Gson 等第三方网络、HTML 解析或 JSON 库**。
+- 上述网页仅用于读取公开的天气信息，未复制或引用其页面源码、脚本、样式与图片资源，不属于复制第三方源码。
 
 ## 源码引用情况
 
