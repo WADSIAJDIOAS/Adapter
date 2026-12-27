@@ -15,6 +15,12 @@
 | androidx.core:core | 1.10.1 | Apache-2.0 | 通知兼容、权限申请 | https://developer.android.com/jetpack/androidx/releases/core |
 | androidx.lifecycle:lifecycle-runtime | 2.6.1 | Apache-2.0 | Fragment 生命周期 | https://developer.android.com/jetpack/androidx/releases/lifecycle |
 
+## 外部数据与网络说明
+
+- 天气卡片的数据来自公开免费气象服务 **Open-Meteo**（https://open-meteo.com/，数据许可 CC-BY 4.0），通过 HTTPS GET 请求 `https://api.open-meteo.com/v1/forecast` 获取当前气温与 WMO 天气代码，无需 API Key，未上传任何用户数据。
+- 网络请求使用 Android/JDK 原生 `java.net.HttpURLConnection` 与 `org.json`，**未引入 OkHttp、Retrofit、Gson 等第三方网络或解析库**。
+- 上述接口仅用于获取公开的天气信息，不属于复制第三方源码。
+
 ## 源码引用情况
 
 - **完整说明**：本项目未引用任何第三方项目的源码文件。所有 `app/src/main/java` 与 `app/src/main/res` 下的文件均由本项目独立创建。

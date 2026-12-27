@@ -19,6 +19,7 @@ import com.wadsiajdioas.healthmate.data.HealthDatabase;
 import com.wadsiajdioas.healthmate.model.HealthRecord;
 import com.wadsiajdioas.healthmate.util.HealthPrefs;
 import com.wadsiajdioas.healthmate.util.HealthUtils;
+import com.wadsiajdioas.healthmate.util.WeatherRepository;
 
 import java.util.Calendar;
 import java.util.List;
@@ -32,6 +33,7 @@ public class HomeFragment extends Fragment {
 
     private TextView tvGreeting, tvDate, tvSteps, tvStepsGoal, tvWater, tvWaterGoal;
     private TextView tvSleep, tvSleepGoal, tvBmi, tvBmiCategory, tvWeight, tvTip;
+    private TextView tvWeather, tvWeatherAdvice, tvWeatherMeta;
     private ProgressBar pbSteps, pbWater, pbSleep;
 
     @Nullable
@@ -54,10 +56,14 @@ public class HomeFragment extends Fragment {
         tvBmiCategory = v.findViewById(R.id.tvBmiCategory);
         tvWeight = v.findViewById(R.id.tvWeight);
         tvTip = v.findViewById(R.id.tvTip);
+        tvWeather = v.findViewById(R.id.tvWeather);
+        tvWeatherAdvice = v.findViewById(R.id.tvWeatherAdvice);
+        tvWeatherMeta = v.findViewById(R.id.tvWeatherMeta);
         pbSteps = v.findViewById(R.id.pbSteps);
         pbWater = v.findViewById(R.id.pbWater);
         pbSleep = v.findViewById(R.id.pbSleep);
 
+        v.<Button>findViewById(R.id.btnChangeCity).setOnClickListener(x -> showCityPicker());
         v.<Button>findViewById(R.id.btnAddSteps).setOnClickListener(x -> quickAdd("steps"));
         v.<Button>findViewById(R.id.btnAddWater).setOnClickListener(x -> addValues("water", 200f, "一杯水"));
         v.<Button>findViewById(R.id.btnAddSleep).setOnClickListener(x -> quickAdd("sleep"));
@@ -113,6 +119,54 @@ public class HomeFragment extends Fragment {
             }
         }
         tvWeight.setText(String.format(Locale.getDefault(), "最近体重 %.1f kg", latestWeight));
+        loadWeather();
+    }
+
+    /** 弹出城市列表，选择后按所选地区重新获取天气（当天同城市不重复联网）。 */
+    private void showCityPicker() {
+        final String[] cities = WeatherRepository.getCities();
+        String current = WeatherRepository.getCity(requireContext());
+        int checked = 0;
+        for (int i = 0; i < cities.length; i++) {
+            if (cities[i].equals(current)) checked = i;
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("选择天气城市")
+                .setSingleChoiceItems(cities, checked, (dialog, which) -> {
+                    WeatherRepository.setCity(requireContext(), cities[which]);
+                    dialog.dismiss();
+                    tvWeather.setText(R.string.weather_loading);
+                    loadWeather();
+                })
+                .setNegativeButton(R.string.record_cancel, null)
+                .show();
+    }
+
+    /** 每日仅联网更新一次天气，当天再次进入直接读缓存。 */
+    private void loadWeather() {
+        WeatherRepository.load(requireContext(), info -> {
+            if (!isAdded() || getContext() == null) return;
+            if (info == null) {
+                tvWeather.setText(R.string.weather_empty);
+                tvWeatherAdvice.setText("");
+                tvWeatherMeta.setText("");
+                return;
+            }
+            tvWeather.setText(String.format(Locale.getDefault(), "%s · %.1f℃ %s",
+                    info.city, info.temp, WeatherRepository.weatherText(info.code)));
+            tvWeatherAdvice.setText(WeatherRepository.healthAdvice(info.temp, info.code));
+            boolean isToday = WeatherRepository.hasTodayData(requireContext());
+            if (!isToday) {
+                tvWeatherMeta.setText(getString(R.string.weather_offline)
+                        + " · " + info.updateDate + " " + info.time);
+            } else if (info.fromCache) {
+                tvWeatherMeta.setText(getString(R.string.weather_cached)
+                        + " · " + info.updateDate + " " + info.time);
+            } else {
+                tvWeatherMeta.setText(getString(R.string.weather_fetched)
+                        + " · " + info.updateDate + " " + info.time);
+            }
+        });
     }
 
     private int percent(float value, float goal) {
