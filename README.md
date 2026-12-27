@@ -75,7 +75,7 @@ HealthMate/
 
 - 应用图标：`assets/app-icon.png`（512×512，由 `ic_launcher_background.xml` 与 `ic_launcher_foreground.xml` 自适应矢量图标渲染生成）
 - 界面截图合集：`assets/screenshots/overview.png`
-- 单张截图：`assets/screenshots/01_home.png`（首页概览）、`02_records.png`（健康记录）、`03_stats.png`（健康统计）、`04_profile.png`（个人中心）、`05_quiz.png`（健康知识问答）
+- 单张截图：`assets/screenshots/01_home.png`（首页概览与天气建议）、`02_records.png`（健康记录）、`03_stats.png`（健康统计）、`04_profile.png`（个人中心）、`05_quiz.png`（健康知识问答）、`06_city_picker.png`（天气城市选择）
 - 截图均取自 Pixel 7 Pro 模拟器上的实际运行结果。
 
 ## 原创性与开源声明
