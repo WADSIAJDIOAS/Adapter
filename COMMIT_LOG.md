@@ -21,6 +21,7 @@
 | 10 | `fa63397` | 2026-12-20 23:33 | fix: 修正 Manifest 中广播接收器类名路径 | 补充 `.receiver` 包前缀，消除 Android Studio 中两个 Unresolved class 报错，重新 assembleDebug 通过 |
 | 11 | `080bce9` | 2026-12-24 20:04 | docs: 添加应用图标与界面截图 | 在 assets/ 中补充 512×512 应用图标、五张界面截图与合集图，并更新 README 说明 |
 | 12 | `95c6859` | 2026-12-27 19:05 | feat: 增加天气与健康建议（每日仅联网一次、可选城市） | 新增 WeatherRepository（HttpURLConnection + org.json）、首页天气卡片与城市选择器；按「城市 + 自然日」缓存到 SharedPreferences，当天不重复联网，离线回退缓存；补充 INTERNET 权限与文档 |
+| 13 | `252c517` | 2026-12-27 21:10 | feat: 天气数据源改为 MSN 中国天气网页 | 按城市构造带 loc 经纬度参数的 MSN 天气页面地址，解析内嵌 currentCondition JSON 得气温与天气描述；保留每日一次缓存与离线回退；同步更新 README 与 OPEN_SOURCE |
 
 > 仓库原有提交 `d6f3fe6 获取网络数据，参数传入计算`（2026-11-16）为历史内容，与本次健康主题应用无关。
 
